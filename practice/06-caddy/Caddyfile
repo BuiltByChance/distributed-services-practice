@@ -1,0 +1,21 @@
+{
+	admin off
+	auto_https off
+}
+
+http://:8417 {
+	bind 127.0.0.1
+	handle_path /api/* {
+		reverse_proxy 127.0.0.1:8411 127.0.0.1:8412 {
+			lb_policy round_robin
+			transport http {
+				dial_timeout 1s
+				response_header_timeout 2s
+			}
+		}
+	}
+	handle {
+		root * ./public
+		file_server
+	}
+}

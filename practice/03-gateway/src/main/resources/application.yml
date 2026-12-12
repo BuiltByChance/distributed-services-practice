@@ -1,0 +1,19 @@
+server:
+  address: 127.0.0.1
+  port: 8414
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: catalog-read
+              uri: http://127.0.0.1:8413
+              predicates:
+                - Path=/api/catalog/**
+                - Method=GET
+              filters:
+                - StripPrefix=1
+                - AddResponseHeader=X-Route, catalog-read
