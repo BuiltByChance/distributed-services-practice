@@ -6,6 +6,15 @@
 
 **实测**　Gateway Server WebFlux。检查路径转换、响应头、上游 404、无匹配路径和方法
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [pom.xml](pom.xml)
+- [src/main/java/study/Gateway.java](src/main/java/study/Gateway.java)
+- [src/main/resources/application.yml](src/main/resources/application.yml)
+
+</details>
+
 <a id="learn-b0609"></a>
 
 <details>
@@ -13,7 +22,7 @@
 
 **API 网关（API Gateway）**　网关作为访问多个后端的统一入口，根据路径等条件匹配路由。过滤器可在转发前处理请求，也可在后端返回后处理响应。
 
-[Spring 文档](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/how-it-works.html)
+[Spring 文档](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/how-it-works.html)　·　[独立练习](#try-b0609)
 
 </details>
 
@@ -83,6 +92,25 @@ curl -i -X POST http://127.0.0.1:8414/api/catalog/1
 </details>
 
 [WebFlux 依赖](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/starter.html) · [配置](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/configuration.html) · [StripPrefix](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/gatewayfilter-factories/stripprefix-factory.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0609"></a>
+
+### API 网关（API Gateway）
+
+让 GET /api/catalog/1 通过网关，尝试访问诊断路径，再发不匹配的方法。
+
+<details>
+<summary>核对做法与结果</summary>
+
+Path 与 Method 同时满足才匹配这条路由。StripPrefix=1 去掉 /api，原服务收到 /catalog/1。成功响应检查 X-Route。诊断路径与其他方法不能被这条规则误转发。
+
+[回看讲解](#learn-b0609)
+
+</details>
 
 ---
 

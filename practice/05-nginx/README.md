@@ -6,6 +6,14 @@
 
 **实测**　Linux、NGINX 1.24、两个 Node HTTP 服务。检查配置、静态 HTML、路径前缀、轮询和单副本故障
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [nginx.conf](nginx.conf)
+- [public/index.html](public/index.html)
+
+</details>
+
 <a id="learn-c0101"></a><a id="learn-c0102"></a><a id="learn-c0103"></a><a id="learn-c0104"></a>
 
 <details>
@@ -13,19 +21,19 @@
 
 **Web 服务器（Web Server）**　在网络上接收 HTTP 请求并返回响应的软件，也可指承载它的机器。既能直接提供静态文件，也能把动态请求交给其他程序。
 
-[MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server)
+[MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server)　·　[独立练习](#try-c0101)
 
 **NGINX（Nginx）**　主进程管理配置与工作进程，工作进程以事件驱动方式处理连接。HTTP 配置可按主机与路径选择文件服务、代理等行为。
 
-[nginx.org](https://nginx.org/en/docs/beginners_guide.html)
+[nginx.org](https://nginx.org/en/docs/beginners_guide.html)　·　[独立练习](#try-c0102)
 
 **反向代理（Reverse Proxy）**　代理代表服务端接收外部请求，选定上游后转发，再把响应送回客户端。它可以统一处理 TLS、路由、缓冲与头部传递。
 
-[nginx.org](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass)
+[nginx.org](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass)　·　[独立练习](#try-c0103)
 
 **负载均衡（Load Balancing）**　在多个可用实例之间分配流量。可按轮询、权重或活跃连接等选择上游，目的在于分担处理压力并容纳实例变化。
 
-[nginx.org](https://nginx.org/en/docs/http/load_balancing.html)
+[nginx.org](https://nginx.org/en/docs/http/load_balancing.html)　·　[独立练习](#try-c0104)
 
 </details>
 
@@ -114,6 +122,70 @@ nginx -p "$PWD/" -c nginx.conf -s quit
 </details>
 
 [NGINX 入门](https://nginx.org/en/docs/beginners_guide.html) · [proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [上游组](https://nginx.org/en/docs/http/ngx_http_upstream_module.html) · [负载均衡](https://nginx.org/en/docs/http/load_balancing.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0101"></a>
+
+### Web 服务器（Web Server）
+
+同一端口同时提供首页和库存。用三个请求分辨静态返回、动态转发、未知路径。
+
+<details>
+<summary>核对做法与结果</summary>
+
+检查根路径的 HTML、/api/stock/1 的 JSON、无匹配路径的 404。观察代理访问日志中哪些请求有上游地址。静态页可用只能证明入口进程和该文件可读。
+
+[回看讲解](#learn-c0101)
+
+</details>
+
+<a id="try-c0102"></a>
+
+### NGINX（Nginx）
+
+在临时 NGINX 前缀目录中修改一个 location。怎样确保配置错误不会中断旧服务？
+
+<details>
+<summary>核对做法与结果</summary>
+
+使用与启动时一致的前缀和配置参数执行 nginx -t。仅在通过后对这一个练习实例 reload。对照原路径、新路径和错误日志，检查相对 root 与 PID 文件指向。
+
+[回看讲解](#learn-c0102)
+
+</details>
+
+<a id="try-c0103"></a>
+
+### 反向代理（Reverse Proxy）
+
+同一条 /api/stock/1 请求，分别使用末尾带斜线和不带斜线的 proxy_pass。
+
+<details>
+<summary>核对做法与结果</summary>
+
+对照本例 location /api/。有 URI 部分的写法替换匹配前缀，后端收到 /stock/1。没有 URI 部分时原路径通常仍带 /api，检查后端路由为何给 404。
+
+[回看讲解](#learn-c0103)
+
+</details>
+
+<a id="try-c0104"></a>
+
+### 负载均衡（Load Balancing）
+
+两个库存实例同时运行，连续请求六次。停止一个再读，解释某一次响应为什么可能有两个上游地址。
+
+<details>
+<summary>核对做法与结果</summary>
+
+记录 X-Replica、upstream_addr 与 upstream_status。健康时应能看到两种来源。连接错误或超时可以按本例重试另一个实例，地址序列反映一次请求的多次尝试。写操作另评估重复风险。
+
+[回看讲解](#learn-c0104)
+
+</details>
 
 ---
 

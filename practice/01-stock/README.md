@@ -4,7 +4,16 @@
 
 **验收目标**　从一次调用失败区分超时、熔断和业务降级，明确真正的零库存与未知库存。
 
-**实测**　Node.js 24 和 Python 3.13。本机 HTTP 制造延时、跳过故障调用、冷却后恢复；独立时钟测试失败探测
+**实测**　Node.js 24 和 Python 3.13。本机 HTTP 制造延时、跳过故障调用、冷却后恢复。独立时钟测试失败探测
+
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [catalog.py](catalog.py)
+- [stock.mjs](stock.mjs)
+- [test_breaker.py](test_breaker.py)
+
+</details>
 
 <a id="learn-b0601"></a><a id="learn-b0602"></a><a id="learn-b0603"></a>
 
@@ -13,15 +22,15 @@
 
 **微服务架构（Microservices）**　围绕业务能力拆分能独立开发和部署的服务。各服务管理自己的数据和内部实现，借助明确的接口或事件对外协作。
 
-[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices)
+[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices)　·　[独立练习](#try-b0601)
 
 **分布式系统（Distributed Systems）**　多个节点通过消息协作，节点与网络可能独立发生故障。调用方在期限内没有收到响应，只能确定自己没拿到结果。
 
-[AWS · 1](https://aws.amazon.com/builders-library/challenges-with-distributed-systems/)　·　[AWS · 2](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+[AWS · 1](https://aws.amazon.com/builders-library/challenges-with-distributed-systems/)　·　[AWS · 2](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)　·　[独立练习](#try-b0602)
 
 **技术异构性（Polyglot Programming）**　不同服务可根据负载、工具和团队经验选择语言、框架与数据存储。稳定的外部契约允许实现细节各自变化。
 
-[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices)
+[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices)　·　[独立练习](#try-b0603)
 
 </details>
 
@@ -67,11 +76,11 @@ curl http://127.0.0.1:8410/catalog/2
 
 **熔断（Circuit Breaker）**　关闭时放行远程调用。失败达到阈值后打开，快速拒绝一段时间。随后进入半开状态，放行少量探测请求，再据结果恢复或重新打开。
 
-[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
+[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)　·　[独立练习](#try-b0604)
 
 **服务降级（Graceful Degradation）**　资源紧张或依赖不可用时，减少返回的数据、改用成本更低的计算，或暂时关闭次要功能，优先维持核心流程。
 
-[sre.google](https://sre.google/sre-book/handling-overload/)
+[sre.google](https://sre.google/sre-book/handling-overload/)　·　[独立练习](#try-b0605)
 
 </details>
 
@@ -199,6 +208,85 @@ print("closed -> open -> probe failed -> open -> recovered")
 </details>
 
 [微服务边界](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices) · [断路器模式](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) · [过载下的降级](https://sre.google/sre-book/handling-overload/) · [Python URL 请求](https://docs.python.org/3/library/urllib.request.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0601"></a>
+
+### 微服务架构（Microservices）
+
+把目录与库存分成两个服务。库存不可用时，哪些功能还能继续，哪项业务必须停止？
+
+<details>
+<summary>核对做法与结果</summary>
+
+目录负责书目信息，库存服务决定真实可借状态。目录可展示书名和暂时未知，不能臆造借阅成功。分别停止和恢复库存服务，核对请求边界和恢复后的新鲜值。
+
+[回看讲解](#learn-b0601)
+
+</details>
+
+<a id="try-b0602"></a>
+
+### 分布式系统（Distributed Systems）
+
+画一条客户端已经超时、下游稍后仍完成处理的时序线。给读和写分别选重试策略。
+
+<details>
+<summary>核对做法与结果</summary>
+
+记录客户端截止时间和服务端完成时间。超时只代表调用方未及时取得结果。读取重试要限定总预算，写操作还要定义幂等标识和查询结果的途径，避免重复扣减。
+
+[回看讲解](#learn-b0602)
+
+</details>
+
+<a id="try-b0603"></a>
+
+### 技术异构性（Polyglot Programming）
+
+让 Python 目录读取 Node 库存，给供需两侧各写一条跨语言契约断言。
+
+<details>
+<summary>核对做法与结果</summary>
+
+核对路径、JSON 字符串 id、数字 left、来源标识与 404。保留 left=0 和缺失字段两个样本。两种运行时即使都能解析 JSON，也要检查业务类型与单位。
+
+[回看讲解](#learn-b0603)
+
+</details>
+
+<a id="try-b0604"></a>
+
+### 熔断（Circuit Breaker）
+
+把 test_breaker.py 的模拟时钟停在冷却时间内，发三次超时读取，再把时间推进到可探测。
+
+<details>
+<summary>核对做法与结果</summary>
+
+前两次实际调用失败，第三次直接返回 open，上游计数仍为 2。冷却后一次探测失败会重新打开，再次冷却后成功读到零库存也应恢复，失败计数归零。
+
+[回看讲解](#learn-b0604)
+
+</details>
+
+<a id="try-b0605"></a>
+
+### 服务降级（Graceful Degradation）
+
+做两张状态卡，一张为库存 0，另一张为上游超时。两张是否都应显示售罄？
+
+<details>
+<summary>核对做法与结果</summary>
+
+成功获取的 0 是明确无货，超时是未知，需显示暂不可查并限制依赖库存的动作。保留原因与时间，恢复后可重新查询，避免把错误状态写回真实库存。
+
+[回看讲解](#learn-b0605)
+
+</details>
 
 ---
 

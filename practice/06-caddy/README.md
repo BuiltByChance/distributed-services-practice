@@ -6,6 +6,14 @@
 
 **实测**　Caddy 2.6 和两个本机库存实例。配置转换与校验，核对静态页、反向代理路径、来源和 404
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [Caddyfile](Caddyfile)
+- [public/index.html](public/index.html)
+
+</details>
+
 <a id="learn-c0105"></a>
 
 <details>
@@ -13,7 +21,7 @@
 
 **Caddy**　支持自动 HTTPS 的 Web 服务器。为符合条件的站点管理证书和续期，并通常建立从 HTTP 到 HTTPS 的重定向。
 
-[caddyserver.com](https://caddyserver.com/docs/automatic-https)
+[caddyserver.com](https://caddyserver.com/docs/automatic-https)　·　[独立练习](#try-c0105)
 
 </details>
 
@@ -71,6 +79,25 @@ adapt 可以查看 Caddyfile 转成的 JSON 结构，validate 还会加载和校
 </details>
 
 [Caddy 命令](https://caddyserver.com/docs/command-line) · [handle_path](https://caddyserver.com/docs/caddyfile/directives/handle_path) · [reverse_proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) · [自动 HTTPS](https://caddyserver.com/docs/automatic-https)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0105"></a>
+
+### Caddy
+
+将 Caddyfile 的 handle_path 换成 handle 后重试库存查询。
+
+<details>
+<summary>核对做法与结果</summary>
+
+前者在匹配后剥离 /api，后者保留。核对源站实际路径，必要时显式改写。检查静态兜底和 round_robin 的效果。本机配置明确关闭自动 HTTPS，不能用这次结果证明公网证书已配置。
+
+[回看讲解](#learn-c0105)
+
+</details>
 
 ---
 

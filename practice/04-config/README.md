@@ -6,6 +6,17 @@
 
 **实测**　Config Server 本地文件后端，分别以 default 与 blue 启动目录客户端，验证优先级和实际响应
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [pom.xml](pom.xml)
+- [settings/catalog-blue.properties](settings/catalog-blue.properties)
+- [settings/catalog.properties](settings/catalog.properties)
+- [src/main/java/study/Config.java](src/main/java/study/Config.java)
+- [src/main/resources/application.properties](src/main/resources/application.properties)
+
+</details>
+
 <a id="learn-b0611"></a>
 
 <details>
@@ -13,7 +24,7 @@
 
 **分布式配置中心（Distributed Config Center）**　集中维护多个应用的外部配置。Spring Cloud Config 可按应用名、运行环境和版本标签选取配置，客户端在启动等阶段读取并应用。
 
-[Spring 文档 · 1](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-cloud-config/reference/client.html)
+[Spring 文档 · 1](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-cloud-config/reference/client.html)　·　[独立练习](#try-b0611)
 
 </details>
 
@@ -83,6 +94,25 @@ java -jar target/catalog-1.0.jar --spring.profiles.active=blue
 </details>
 
 [本地文件后端](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/file-system-backend.html) · [配置客户端](https://docs.spring.io/spring-cloud-config/reference/client.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0611"></a>
+
+### 分布式配置中心（Distributed Config Center）
+
+在不重新打包的情况下对比本地、default 和 blue 环境标签。如何排除只改了配置服务器但客户端未应用？
+
+<details>
+<summary>核对做法与结果</summary>
+
+先检查配置服务 /catalog/default 与 /catalog/blue 的属性来源。以目标 profile 启动客户端，再核对实际 /catalog/1 的 label。文件已保存不代表运行中的对象自动刷新。
+
+[回看讲解](#learn-b0611)
+
+</details>
 
 ---
 

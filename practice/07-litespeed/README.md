@@ -6,6 +6,13 @@
 
 **部分实测**　核对官方 WebAdmin 设置，并实测脚本对本地 Node 上游的 200、0 库存与 404。未操作商业版 LSWS 实例
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [verify.py](verify.py)
+
+</details>
+
 <a id="learn-c0106"></a>
 
 <details>
@@ -13,7 +20,7 @@
 
 **LiteSpeed Web Server**　面向网站托管的 Web 服务器，商业版提供与 Apache 配置兼容的能力，可配合 PHP 处理器、控制面板和页面缓存工作。
 
-[docs.litespeedtech.com · 1](https://docs.litespeedtech.com/lsws/)　·　[docs.litespeedtech.com · 2](https://docs.litespeedtech.com/)
+[docs.litespeedtech.com · 1](https://docs.litespeedtech.com/lsws/)　·　[docs.litespeedtech.com · 2](https://docs.litespeedtech.com/)　·　[独立练习](#try-c0106)
 
 </details>
 
@@ -52,7 +59,7 @@ for book, code, left in [("1", 200, 2), ("2", 200, 0), ("9", 404, None)]:
 
 1. **Listener**　选择仅本机的独立 HTTP 监听器 127.0.0.1:8418。检查它的 Virtual Host Mappings 包含用于本实验的虚拟主机，域名匹配测试请求的 Host，例如 127.0.0.1。先放一个独有页面验证自己到达了正确站点，保存现有配置以便恢复。
 2. **Virtual Host**　在 WebAdmin 的 Configuration → Virtual Hosts 选择刚才的练习站点。仅在此虚拟主机范围配置，避免影响其他站点。
-3. **External App**　在该虚拟主机的 External App 页新增类型 Web Server。名称填 StockLocal，Address 填 `127.0.0.1:8411`，不带协议和路径。给这个低流量实验设置有限的 Max Connections，例如 4；Initial Request Timeout 和 Retry Timeout 可先各取 3 秒，再按官方界面和实际负载核对。记录修改前后的值。
+3. **External App**　在该虚拟主机的 External App 页新增类型 Web Server。名称填 StockLocal，Address 填 `127.0.0.1:8411`，不带协议和路径。给这个低流量实验设置有限的 Max Connections，例如 4。Initial Request Timeout 和 Retry Timeout 可先各取 3 秒，再按官方界面和实际负载核对。记录修改前后的值。
 4. **Context**　同一虚拟主机的 Context 页新增 Proxy，URI 设 `/stock/`，Web Server 选 StockLocal。这里后端本身就有同名 /stock/，无需沿用上一章剥掉 /api 的规则。保存并对**独立测试实例**做 Graceful Restart，使修改生效。
 
 现在运行 `python verify.py http://127.0.0.1:8418`。对照两份输出，确认 200、库存数字、来源 A 和未命中的 404 全部一致。再访问事先准备的静态页，排除整个站点被误转发。保留一份干净配置用于还原，结束后撤销本次新增的映射和代理项，再次验证原有站点。
@@ -76,6 +83,25 @@ for book, code, left in [("1", 200, 2), ("2", 200, 0), ("9", 404, None)]:
 </details>
 
 [LiteSpeed 官方代理配置与虚拟主机 Context](https://docs.litespeedtech.com/lsws/cp/cpanel/rewrite-proxy/) · [LSWS 管理资料](https://docs.litespeedtech.com/lsws/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0106"></a>
+
+### LiteSpeed Web Server
+
+在 LiteSpeed 中画出从监听端口到库存服务的四步，再用同一验证程序比较源站与入口。
+
+<details>
+<summary>核对做法与结果</summary>
+
+依次核对 listener、虚拟主机映射、外部 Web Server 应用和代理上下文。若直连返回正常但代理 404，检查 Host、上下文与后端路径。拒绝连接则先查入口监听和后端地址。
+
+[回看讲解](#learn-c0106)
+
+</details>
 
 ---
 

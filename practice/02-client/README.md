@@ -6,6 +6,16 @@
 
 **实测**　Spring Boot 4.0、Spring Cloud 2025.1、OpenFeign 与 LoadBalancer。查询实例、交替调用、验证未命中
 
+<details>
+<summary>本章文件 · 4 份</summary>
+
+- [pom.xml](pom.xml)
+- [src/main/java/study/Catalog.java](src/main/java/study/Catalog.java)
+- [src/main/java/study/Stock.java](src/main/java/study/Stock.java)
+- [src/main/resources/application.properties](src/main/resources/application.properties)
+
+</details>
+
 <a id="learn-b0606"></a><a id="learn-b0607"></a>
 
 <details>
@@ -13,11 +23,11 @@
 
 **Java 微服务框架**　为 Java 服务提供启动、HTTP 接口、配置和管理等运行能力，通常借助配套组件处理跨进程通信、服务定位和故障隔离。
 
-[spring.io](https://spring.io/microservices/)　·　[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices)
+[spring.io](https://spring.io/microservices/)　·　[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices)　·　[独立练习](#try-b0606)
 
 **Spring Cloud**　一组建立在 Spring 生态之上的项目，为分布式应用提供配置管理、服务发现、路由等常见能力。可根据需求选择具体组件。
 
-[spring.io](https://spring.io/projects/spring-cloud)
+[spring.io](https://spring.io/projects/spring-cloud)　·　[独立练习](#try-b0607)
 
 </details>
 
@@ -39,7 +49,7 @@ node stock.mjs 8412 B
 
 **服务发现（Service Discovery）**　把逻辑服务名解析为当前可用的候选实例地址。应用可通过服务注册表或平台提供的发现机制获取实例列表，再由负载均衡策略选择目标。
 
-[Spring 文档 · 1](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/common-abstractions.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html)
+[Spring 文档 · 1](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/common-abstractions.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html)　·　[独立练习](#try-b0608)
 
 </details>
 
@@ -68,7 +78,7 @@ catalog.label=local
 
 **声明式 HTTP 客户端（Declarative HTTP Client）**　用接口和注解描述 HTTP 方法、路径、参数与返回类型，框架生成客户端代理，把方法调用转换为网络交互。
 
-[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-cloud-openfeign/reference/)
+[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-cloud-openfeign/reference/)　·　[独立练习](#try-b0610)
 
 </details>
 
@@ -158,6 +168,70 @@ public class Catalog {
 </details>
 
 [服务发现](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/common-abstractions.html) · [OpenFeign](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html) · [HTTP 接口客户端](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0606"></a>
+
+### Java 微服务框架
+
+为 Java 目录端列一张职责表。谁负责 HTTP 入口、实例来源、选点、发包和错误翻译？
+
+<details>
+<summary>核对做法与结果</summary>
+
+从控制器进入业务，DiscoveryClient 提供实例，客户端负载均衡组件选点，声明式客户端发请求，业务端分别翻译资源缺失与调用失败。沿一个请求找到每处配置或代码。
+
+[回看讲解](#learn-b0606)
+
+</details>
+
+<a id="try-b0607"></a>
+
+### Spring Cloud
+
+在 Spring Cloud 客户端中先只配一个实例运行，再加入第二个实例。比较两次 /sources。
+
+<details>
+<summary>核对做法与结果</summary>
+
+检查 Boot 与 Cloud 依赖组合和 discovery 配置，重启后核对实例 URI 数和多次 /catalog/1 的来源。发现列表有变化不代表每个实例都健康。
+
+[回看讲解](#learn-b0607)
+
+</details>
+
+<a id="try-b0608"></a>
+
+### 服务发现（Service Discovery）
+
+保留 stock 的两个配置地址，却只启动一个库存节点。发现列表能否自动证明服务可用？
+
+<details>
+<summary>核对做法与结果</summary>
+
+本例使用简单静态实例清单，停掉节点后它仍可出现在 /sources。记录直连和目录调用的差异。若采用动态注册中心，还需定义健康探测、过期与客户端缓存策略。
+
+[回看讲解](#learn-b0608)
+
+</details>
+
+<a id="try-b0610"></a>
+
+### 声明式 HTTP 客户端（Declarative HTTP Client）
+
+只看 Stock 接口推导 find(2) 的实际请求，区分未知编号、连接失败、读取超时。
+
+<details>
+<summary>核对做法与结果</summary>
+
+FeignClient 名称定位 stock，GetMapping 与 PathVariable 生成 GET /stock/2。核对目标地址、连接和读取超时分别来自哪里。返回的 left=0 应成功解析，404 与不可用分别处理。
+
+[回看讲解](#learn-b0610)
+
+</details>
 
 ---
 
