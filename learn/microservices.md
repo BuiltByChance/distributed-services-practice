@@ -76,6 +76,25 @@ f 字符串在花括号位置填入书号。urlopen 发起 GET，请求的另一
 
 [微服务特征与权衡](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices)　·　[Python urlopen](https://docs.python.org/3/library/urllib.request.html#urllib.request.urlopen)
 
+## 换个情况，自己判断
+
+原来查库存只是调用一个本地函数。把它独立成另一个可部署的服务后，即使计算公式不变，也新增了哪种情况？
+
+- **A**　目录仍在运行，但库存服务可能暂时联系不上
+- **B**　拆开后每次读库存一定比原来的函数调用快
+- **C**　两个程序都在一台电脑上就仍然直接共享变量
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 单独部署带来了独立变化的机会，也引入了跨进程通信。调用方需要考虑等待多久、失败时怎样答复。
+
+**如果你选了 B**　独立伸缩可能改善系统容量。单次请求还可能多出消息传递和排队时间。
+
+**如果你选了 C**　两个进程通常拥有各自的内存空间。同机并不会让普通变量自动共享。
+
+</details>
+
 ---
 
 **继续动手**　[把目录和库存拆成两个进程，亲手触发一次熔断](../practice/01-stock/README.md)　·　[独立完成一道变式](../practice/01-stock/README.md#try-b0601)

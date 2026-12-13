@@ -47,6 +47,25 @@ directory 是构造器拿到的 DiscoveryClient。getInstances("stock") 要一�
 
 [DiscoveryClient 与 SimpleDiscoveryClient](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/common-abstractions.html)　·　[客户端负载均衡](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html)
 
+## 换个情况，自己判断
+
+stock 的候选地址由本地配置静态列出。停掉 B 后，目录的清单依然显示 B。这个现象说明什么？
+
+- **A**　只要清单里有 B，就证明它还能完成查询
+- **B**　登记地址与实际可用性可能不同
+- **C**　只要 A 正常，B 就会被自动重启
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 静态发现只读取地址清单。要反映运行状态，还需要更新清单或配合相应的健康检查机制。
+
+**如果你选了 A**　地址存在无法代替一次真实的服务健康验证。
+
+**如果你选了 C**　实例发现没有承诺替操作系统管理其他进程的生命周期。
+
+</details>
+
 ---
 
 **继续动手**　[Spring Cloud 按服务名找到两个库存副本](../practice/02-client/README.md)　·　[独立完成一道变式](../practice/02-client/README.md#try-b0608)

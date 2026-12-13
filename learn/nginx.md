@@ -102,6 +102,25 @@ proxy_connect_timeout 控制建立后端连接的时间，proxy_read_timeout 控
 
 [NGINX 入门](https://nginx.org/en/docs/beginners_guide.html)　·　[命令行选项](https://nginx.org/en/docs/switches.html)　·　[Windows 说明](https://nginx.org/en/docs/windows.html)　·　[代理指令](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
 
+## 换个情况，自己判断
+
+NGINX 练习只有 location = /hello 和兜底的 location /。依次请求 /hello、/hello/，哪几次命中第一条？
+
+- **A**　都不命中，因为等号也必须出现在网址里
+- **B**　只有第一次，/hello 要求精确匹配
+- **C**　两次都命中，因为开头相同
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 等号要求路径精确匹配，后者多了一个斜线字符，会交给本例中的兜底规则。
+
+**如果你选了 A**　等号是配置里声明匹配方式的符号，不属于网址路径。
+
+**如果你选了 C**　这里写了精确匹配。仅检查开头会把更长的路径也算进去。
+
+</details>
+
 ---
 
 **继续动手**　[NGINX 同时提供静态首页和双副本反向代理](../practice/05-nginx/README.md)　·　[独立完成一道变式](../practice/05-nginx/README.md#try-c0102)

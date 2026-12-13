@@ -46,6 +46,25 @@ Context 在此处代表这个站点里匹配特定 URI 的一组处理设置。�
 
 [LSWS 监听设置](https://www.litespeedtech.com/docs/webserver/config/listener-general)　·　[外部 Web Server](https://www.litespeedtech.com/docs/webserver/config/extapps/webserver)　·　[Proxy Context](https://www.litespeedtech.com/docs/webserver/config/context/proxy)　·　[官方代理配置示例](https://docs.litespeedtech.com/lsws/cp/cpanel/rewrite-proxy/)
 
+## 换个情况，自己判断
+
+练习中直接访问后端能查库存，通过 LSWS 也能看到正确的静态首页，唯独 /stock/1 没有转给后端。优先核对哪里？
+
+- **A**　检查 /stock/ 对应的代理上下文
+- **B**　把库存服务的外部应用地址改成站点自己的入口端口
+- **C**　把首页标题直接改成库存数字
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 首页证明入口能够服务该站，后端直连也成功。还要把对应的路径和实际后端地址连接起来。
+
+**如果你选了 B**　这样可能把请求又交回入口。外部应用应当指向真正提供库存的进程。
+
+**如果你选了 C**　这只能改变静态文件显示的内容，不能验证请求能否到达库存程序。
+
+</details>
+
 ---
 
 **继续动手**　[LiteSpeed Web Server 给练习虚拟主机接入库存后端](../practice/07-litespeed/README.md)　·　[独立完成一道变式](../practice/07-litespeed/README.md#try-c0106)

@@ -69,6 +69,25 @@ curl -i -X POST http://127.0.0.1:8414/api/catalog/1
 
 [Gateway Server WebFlux 配置](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/configuration.html)　·　[StripPrefix](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/gatewayfilter-factories/stripprefix-factory.html)
 
+## 换个情况，自己判断
+
+读请求 /api/catalog/9 收到 404，但响应里带着本例 X-Route 的 catalog-read 标记。应先确认哪件事？
+
+- **A**　只要把 StripPrefix=1 改成 2 就能找到同一本书
+- **B**　所有 404 都表示网关没有匹配任何规则
+- **C**　核对转发后的 /catalog/9 和书目状态
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 网关匹配成功仍可能从上游收到 404。标记和后端直连结果可以帮助分辨来源。
+
+**如果你选了 A**　去掉两个路径段只剩 /9，和目录要求的 /catalog/9 不再一致。
+
+**如果你选了 B**　下游应用也能返回 404，本例还留下了命中这条路由的标记。
+
+</details>
+
 ---
 
 **继续动手**　[Spring Cloud Gateway 只开放一条只读目录路径](../practice/03-gateway/README.md)　·　[独立完成一道变式](../practice/03-gateway/README.md#try-b0609)

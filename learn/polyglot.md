@@ -54,6 +54,25 @@ HTTP 状态为 200，类型是 application/json。json.load 得到字典。repr 
 
 [JSON 的数据类型](https://www.rfc-editor.org/rfc/rfc8259.html)　·　[Python JSON 转换表](https://docs.python.org/3/library/json.html#json.JSONDecoder)
 
+## 换个情况，自己判断
+
+Node 以前返回 {"left":2}，现在改成 {"left":"2"}。Python 仍能成功解析 JSON，执行 left + 1 时却失败。最可能漏检了什么？
+
+- **A**　两种语言不能通过 HTTP 传递数字
+- **B**　接口约定里 left 的数据类型
+- **C**　Python 和 Node 必须使用相同的变量名称
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 第二种写法让解析结果成为字符串。能解出 JSON 只说明格式可读，还需要核对字段含义和类型。
+
+**如果你选了 A**　JSON 明确支持数值。去掉数值外的双引号就可以表达数字 2。
+
+**如果你选了 C**　双方只需对交换的数据和行为达成一致，内部变量可以各取各的名字。
+
+</details>
+
 ---
 
 **继续动手**　[把目录和库存拆成两个进程，亲手触发一次熔断](../practice/01-stock/README.md)　·　[独立完成一道变式](../practice/01-stock/README.md#try-b0603)

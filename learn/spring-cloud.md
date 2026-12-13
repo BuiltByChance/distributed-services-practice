@@ -57,6 +57,25 @@ node stock.mjs 8412 B
 
 [Spring Cloud 项目与版本组合](https://spring.io/projects/spring-cloud)　·　[支持版本表](https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions)　·　[OpenFeign 的配置](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html)
 
+## 换个情况，自己判断
+
+库存实例 A、B 各自返回自己的标记。多次请求同一个目录地址，看到标记交替出现，哪种解释符合本章配置？
+
+- **A**　目录通过一个服务名获得候选清单，调用时再选择具体实例
+- **B**　浏览器在每次请求前改写了目录应用的配置文件
+- **C**　Spring Cloud 自动把两个数据库同步成一份
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 服务发现回答可选目标有哪些，负载均衡决定这一次使用哪个，两者可以和同一个客户端配合。
+
+**如果你选了 B**　浏览器一直请求相同的目录地址，选择库存目标发生在目录这一侧。
+
+**如果你选了 C**　实例标记能提示请求交给谁。仅靠这些标记无法推断持久数据怎样同步。
+
+</details>
+
 ---
 
 **继续动手**　[Spring Cloud 按服务名找到两个库存副本](../practice/02-client/README.md)　·　[独立完成一道变式](../practice/02-client/README.md#try-b0607)

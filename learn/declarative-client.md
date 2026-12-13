@@ -56,6 +56,25 @@ public interface Stock {
 
 [Spring Cloud OpenFeign](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html)　·　[Spring Framework 的 HTTP 服务接口](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)
 
+## 换个情况，自己判断
+
+声明式客户端中 find 的参数绑定到 /stock/{id}，方法声明 GET。调用 find(7) 时，哪一步真正发生在运行期间？
+
+- **A**　通过代理发出 GET /stock/7
+- **B**　Java 编译器预先把 7 号书的库存写进类文件
+- **C**　客户端只能发给名叫 find 的网址
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 接口声明请求约定，代理执行它。看起来像普通方法调用，仍会遇到网络等待和远端错误。
+
+**如果你选了 B**　库存可以运行时才发生变化，编译阶段无法把远端答复确定下来。
+
+**如果你选了 C**　网址取自路径映射。方法名主要供 Java 调用方使用。
+
+</details>
+
 ---
 
 **继续动手**　[Spring Cloud 按服务名找到两个库存副本](../practice/02-client/README.md)　·　[独立完成一道变式](../practice/02-client/README.md#try-b0610)

@@ -58,6 +58,25 @@ Config.java 的 `@EnableConfigServer` 启用配置服务。它自己用的 `spri
 
 [本地配置仓库](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/file-system-backend.html)　·　[配置客户端](https://docs.spring.io/spring-cloud-config/reference/client.html)　·　[Spring @Value](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/value-annotations.html)
 
+## 换个情况，自己判断
+
+配置中心的响应已经写着 ocean，应用仍显示启动时的 blue。该应用只在启动时读取且没有动态刷新。下一步怎样验证？
+
+- **A**　核对环境与覆盖项，重启这份练习应用后再看生效值
+- **B**　把页面上所有 blue 字样手工改成 ocean 就证明配置已传递
+- **C**　一直刷新浏览器就会迫使服务重新加载全部配置
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 配置来源改变、客户端重新获取、应用使用新值是不同阶段。这个示例需要新的读取时机。
+
+**如果你选了 B**　手改显示会绕开配置读取过程，无法验证它有没有生效。
+
+**如果你选了 C**　读取页面不一定触发后端重新向配置中心取值。
+
+</details>
+
 ---
 
 **继续动手**　[Spring Cloud Config 给同一个 JAR 选择不同环境值](../practice/04-config/README.md)　·　[独立完成一道变式](../practice/04-config/README.md#try-b0611)

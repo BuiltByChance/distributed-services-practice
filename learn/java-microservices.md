@@ -67,6 +67,25 @@ Java 微服务框架不是一个固定产品名。这一组工具给远程协作
 
 [JDK 17 HttpClient](https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpClient.html)　·　[HttpRequest.Builder](https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpRequest.Builder.html)
 
+## 换个情况，自己判断
+
+运行本课原生 JDK HttpClient 示例，查 9 号书收到 404，另一次停了服务却在 send 处抛异常。如何区分？
+
+- **A**　两种情况都只能靠更换 Java 框架解决
+- **B**　两种情况都证明书号不存在
+- **C**　前者有 HTTP 答复，后者可能没有
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 404 有状态和可读的响应正文。连接异常发生时可能根本没有收到响应，要分开处理。
+
+**如果你选了 A**　更换客户端工具不会使未启动的服务恢复，也不会新增缺失的书目。
+
+**如果你选了 B**　服务停了时，服务器连判断书号的机会都没有。
+
+</details>
+
 ---
 
 **继续动手**　[Spring Cloud 按服务名找到两个库存副本](../practice/02-client/README.md)　·　[独立完成一道变式](../practice/02-client/README.md#try-b0606)

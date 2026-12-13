@@ -58,6 +58,25 @@ location 指出匹配 /api/ 开头的地址。inventory 是配置文件里的一
 
 [NGINX 如何向后端传递请求](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass)　·　[反向代理说明](https://nginx.org/en/docs/beginners_guide.html#proxy)
 
+## 换个情况，自己判断
+
+浏览器请求本机 8416 的 /api/stock/1，库存程序却记录自己在 8411 收到 /stock/1。为什么地址栏没有变？
+
+- **A**　浏览器肯定收到了重定向并把地址改了又改回来
+- **B**　端口号和路径在 HTTP 请求里都不起作用
+- **C**　代理自己向后端发第二次请求并把结果交给浏览器
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 一个地址给浏览器用，另一个地址由代理在服务侧使用。本例的路径改写也发生在代理一侧。
+
+**如果你选了 A**　这里无需让浏览器另发请求。可以在网络面板核对有没有重定向响应。
+
+**如果你选了 B**　监听端口和映射路径会决定请求落到哪个程序、哪条规则。
+
+</details>
+
 ---
 
 **继续动手**　[NGINX 同时提供静态首页和双副本反向代理](../practice/05-nginx/README.md)　·　[独立完成一道变式](../practice/05-nginx/README.md#try-c0103)

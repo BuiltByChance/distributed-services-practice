@@ -59,6 +59,25 @@ for data in [
 
 [Google SRE 的过载处理与降级](https://sre.google/sre-book/handling-overload/)　·　[Python 空值与真假判断](https://docs.python.org/3/library/stdtypes.html#truth-value-testing)
 
+## 换个情况，自己判断
+
+书名已查到，但库存请求超时，且没有可靠的旧数据。详情页应怎样降级？
+
+- **A**　保留书名，库存显示暂未知
+- **B**　直接显示已借完，并记作库存为 0
+- **C**　默认显示可以借一本并告知已借成功
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 保留已确定的信息，并把无法取得的部分明确呈现给读者。
+
+**如果你选了 B**　已借完是一个确定的业务结论。查询失败时没有证据支持这个数。
+
+**如果你选了 C**　服务不可用时难以确认库存和扣减结果，不能据此承诺成功。
+
+</details>
+
 ---
 
 **继续动手**　[把目录和库存拆成两个进程，亲手触发一次熔断](../practice/01-stock/README.md)　·　[独立完成一道变式](../practice/01-stock/README.md#try-b0605)

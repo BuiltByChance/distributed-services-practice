@@ -40,6 +40,25 @@ curl -i http://127.0.0.1:8420/not-there
 
 [Python 静态文件服务器](https://docs.python.org/3/library/http.server.html#command-line-interface)　·　[MDN 对 Web 服务器的说明](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server)
 
+## 换个情况，自己判断
+
+静态服务器把项目的 public 目录设为网站根目录，下面有 img/cover.png。应先试哪个请求路径？
+
+- **A**　/public/img/cover.png
+- **B**　/cover.png
+- **C**　/img/cover.png
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 网址中的根斜杠对应已经配置好的 public，从那里再走到 img 下的图片。
+
+**如果你选了 A**　按本例映射，这相当于在 public 下面再找一层 public。
+
+**如果你选了 B**　这个路径会在根目录直接找文件，省略了真实存在的 img 层。
+
+</details>
+
 ---
 
 **继续动手**　[NGINX 同时提供静态首页和双副本反向代理](../practice/05-nginx/README.md)　·　[独立完成一道变式](../practice/05-nginx/README.md#try-c0101)

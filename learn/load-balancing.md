@@ -58,6 +58,25 @@ server 127.0.0.1:8411 weight=2 max_fails=1 fail_timeout=5s;
 
 [NGINX 的轮询、权重和其他方法](https://nginx.org/en/docs/http/load_balancing.html)　·　[upstream 参数](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#server)
 
+## 换个情况，自己判断
+
+给 A、B 配了 3 比 1 的权重。两者稳定可用，怎样验证长期流量分配是否符合预期？
+
+- **A**　按来源统计大量请求的比例和失败数
+- **B**　只要第一个响应来自 B 就断定配置出错
+- **C**　只看所有请求平均耗时，不记录实例标记
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 权重表达相对份额。结合样本量、重试和失败情况才知道流量实际落到了哪里。
+
+**如果你选了 B**　权重较小的 B 仍然可以获得请求。单一样本无法反映长期比例。
+
+**如果你选了 C**　平均耗时可能相近，仍然不知道每个实例实际分到了几次。
+
+</details>
+
 ---
 
 **继续动手**　[NGINX 同时提供静态首页和双副本反向代理](../practice/05-nginx/README.md)　·　[独立完成一道变式](../practice/05-nginx/README.md#try-c0104)

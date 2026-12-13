@@ -56,6 +56,25 @@ for 每次将一对数据拆成路径名称和等待设置。0.18 秒是 180 毫
 
 [分布式系统的困难](https://aws.amazon.com/builders-library/challenges-with-distributed-systems/)　·　[请求重试与幂等](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)　·　[单调时钟](https://docs.python.org/3/library/time.html#time.monotonic)
 
+## 换个情况，自己判断
+
+服务端已登记借阅，但回执到达前调用端超时。此时页面怎样处理能降低重复扣书的风险？
+
+- **A**　显示必定失败，立即换新申请号再扣一次
+- **B**　先标待确认，按原申请号查结果
+- **C**　把等待时间增加一倍，以后就不会出现结果不明
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 超时说明调用端没有及时拿到答复。保留同一次操作的身份，服务端才能识别先前的结果。
+
+**如果你选了 A**　换号会使同一意图看起来像两次独立操作，可能多扣一本。
+
+**如果你选了 C**　延长等待可能减少部分超时，仍不能消除答复丢失等情形。
+
+</details>
+
 ---
 
 **继续动手**　[把目录和库存拆成两个进程，亲手触发一次熔断](../practice/01-stock/README.md)　·　[独立完成一道变式](../practice/01-stock/README.md#try-b0602)

@@ -72,6 +72,25 @@ fail 每次被调用都向列表补一项，再主动抛 TimeoutError。前两�
 
 [断路器的状态与适用范围](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)　·　[Python 异常层次](https://docs.python.org/3/library/exceptions.html#exception-hierarchy)
 
+## 换个情况，自己判断
+
+练习规定连续两次失败后暂停调用 3 秒。第 20 秒出现第二次失败，第 21 秒又来一次查询，熔断器会怎样做？
+
+- **A**　返回暂不可用，跳过本次调用
+- **B**　向库存进程连续发送三次请求
+- **C**　把上次已知的库存自动改成 0
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 尚在等待窗口内。到第 23 秒之后才有机会让少量请求试探恢复情况。
+
+**如果你选了 B**　3 在这里是等待秒数，和重试次数没有对应关系。
+
+**如果你选了 C**　熔断决定是否允许调用。库存数据如何呈现要由单独的业务规则决定。
+
+</details>
+
 ---
 
 **继续动手**　[把目录和库存拆成两个进程，亲手触发一次熔断](../practice/01-stock/README.md)　·　[独立完成一道变式](../practice/01-stock/README.md#try-b0604)

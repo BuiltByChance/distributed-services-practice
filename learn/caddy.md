@@ -74,6 +74,25 @@ Caddy 在满足条件的站点能自动管理 HTTPS，包含证书和跳转行�
 
 [Caddyfile 的 handle_path](https://caddyserver.com/docs/caddyfile/directives/handle_path)　·　[反向代理](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)　·　[命令行](https://caddyserver.com/docs/command-line)
 
+## 换个情况，自己判断
+
+把 handle&#95;path /api/&#42; 改成 handle /api/&#42;，没有其他重写规则。后端现在收到的 /api/stock/2 会变成什么？
+
+- **A**　/api/stock/2
+- **B**　去掉前两段，剩下 /2
+- **C**　去掉 /api，变为 /stock/2
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** handle 负责选中处理分支，原先随 handle&#95;path 自动发生的去前缀操作已取消。
+
+**如果你选了 B**　匹配器里的星号允许匹配后续路径，不表示把路径删到只剩最后一段。
+
+**如果你选了 C**　这是原先 handle&#95;path 去掉 /api 时的结果。只写 handle 没有这一步。
+
+</details>
+
 ---
 
 **继续动手**　[Caddy 用互斥的处理分支划分静态文件和 API](../practice/06-caddy/README.md)　·　[独立完成一道变式](../practice/06-caddy/README.md#try-c0105)
