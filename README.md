@@ -11,9 +11,9 @@
 | 8413、8414、8415 | Java 目录、网关、独立配置服务 |
 | 8416、8417、8418 | NGINX、Caddy、可选 LSWS 的入口 |
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/distributed-services-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/distributed-services-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/distributed-services-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/distributed-services-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**7 章 · 17 个条目 · 17 道分项练习与对应解法 · 1 项综合验收**
+**7 章 · 17 个条目 · 17 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -22,6 +22,12 @@
 `python test_breaker.py`
 
 **通过条件**　先触发熔断，再让一次探测失败，最终恢复。此步无需启动其他进程。
+
+## 改错挑战
+
+**[两个副本分别没超时，用户为什么等了将近两倍](practice/challenge/README.md)**　在两次只读调用间共享一个截止时间，让故障降级保留库存未知的含义。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Python 3.13。已验证初始实现触发失败，参考实现通过同一套 5 项检查。
 
 ## 把目录与库存服务接入同一入口，验证超时与降级
 
