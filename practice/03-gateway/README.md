@@ -1,6 +1,6 @@
 # 03　Spring Cloud Gateway 只开放一条只读目录路径
 
-[← 上一章](../02-client/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-config/README.md)
+[← 上一章](../02-client/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-config/README.md)
 
 **验收目标**　让入口把 /api/catalog/1 转到 /catalog/1，同时拒绝未在路由表里开放的诊断地址。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0609"></a>
+
+**先读懂这一步**　[API 网关](../../learn/api-gateway.md)
 
 <details>
 <summary>先修回顾与原始资料 · API 网关</summary>
@@ -114,4 +116,4 @@ Path 与 Method 同时满足才匹配这条路由。StripPrefix=1 去掉 /api，
 
 ---
 
-[← 上一章](../02-client/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-config/README.md)
+[← 上一章](../02-client/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-config/README.md)

@@ -1,6 +1,6 @@
 # 02　Spring Cloud 按服务名找到两个库存副本
 
-[← 上一章](../01-stock/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-gateway/README.md)
+[← 上一章](../01-stock/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-gateway/README.md)
 
 **验收目标**　沿一次远程调用说明实例列表从哪来、谁选节点、谁生成 HTTP 请求，以及哪些问题仍须业务层处理。
 
@@ -17,6 +17,8 @@
 </details>
 
 <a id="learn-b0606"></a><a id="learn-b0607"></a>
+
+**先读懂这一步**　[Java 微服务框架](../../learn/java-microservices.md)　·　[Spring Cloud](../../learn/spring-cloud.md)
 
 <details>
 <summary>先修回顾与原始资料 · Java 微服务框架 / Spring Cloud</summary>
@@ -43,6 +45,8 @@ node stock.mjs 8412 B
 ## 先确认服务名能解析到哪里
 
 <a id="learn-b0608"></a>
+
+**先读懂这一步**　[服务发现](../../learn/service-discovery.md)
 
 <details>
 <summary>先修回顾与原始资料 · 服务发现</summary>
@@ -72,6 +76,8 @@ catalog.label=local
 ## 从接口方法生成请求
 
 <a id="learn-b0610"></a>
+
+**先读懂这一步**　[声明式 HTTP 客户端](../../learn/declarative-client.md)
 
 <details>
 <summary>先修回顾与原始资料 · 声明式 HTTP 客户端</summary>
@@ -235,4 +241,4 @@ FeignClient 名称定位 stock，GetMapping 与 PathVariable 生成 GET /stock/2
 
 ---
 
-[← 上一章](../01-stock/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-gateway/README.md)
+[← 上一章](../01-stock/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-gateway/README.md)

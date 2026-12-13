@@ -1,6 +1,6 @@
 # 07　LiteSpeed Web Server 给练习虚拟主机接入库存后端
 
-[← 上一章](../06-caddy/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)
+[← 上一章](../06-caddy/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)
 
 **验收目标**　区分监听器、虚拟主机、外部应用和代理上下文，能用入口与后端的响应差异定位问题。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-c0106"></a>
+
+**先读懂这一步**　[LiteSpeed Web Server](../../learn/litespeed.md)
 
 <details>
 <summary>先修回顾与原始资料 · LiteSpeed Web Server</summary>
@@ -105,4 +107,4 @@ for book, code, left in [("1", 200, 2), ("2", 200, 0), ("9", 404, None)]:
 
 ---
 
-[← 上一章](../06-caddy/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)
+[← 上一章](../06-caddy/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)

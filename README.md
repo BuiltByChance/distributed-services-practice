@@ -1,5 +1,9 @@
 # 微服务、网关与反向代理实战笔记
 
+一次查书要得到书名和库存。先把两个服务画在纸上，再追踪入口、转发、超时与降级分别发生在哪里。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　微服务从一个查书函数拆成两个独立程序，会多出哪些事](learn/microservices.md)　·　[全部 17 篇讲解](learn/README.md)
+
 用两个库存副本贯穿整套练习。先把目录请求拆成跨进程调用并注入延迟，再按服务名取数、从统一入口路由、外置环境配置。最后把同一组上游交给不同的 Web 服务器。
 
 **准备**　Node.js 24、Python 3.11 以上。第 2 至 4 章另需 JDK 17、Maven 3.9。Web 服务器部分按章选装。每条长期运行的命令使用一个独立终端，仅绑定本机。实验结束 Ctrl+C 或按章节说明停止自己的实例。
@@ -14,6 +18,38 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/distributed-services-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/distributed-services-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **7 章 · 17 个条目 · 17 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　把目录和库存拆成两个进程，亲手触发一次熔断**
+
+[微服务架构](learn/microservices.md)　·　[分布式系统](learn/distributed-systems.md)　·　[技术异构性](learn/polyglot.md)　·　[熔断](learn/circuit-breaker.md)　·　[服务降级](learn/degradation.md)
+
+**02　Spring Cloud 按服务名找到两个库存副本**
+
+[Java 微服务框架](learn/java-microservices.md)　·　[Spring Cloud](learn/spring-cloud.md)　·　[服务发现](learn/service-discovery.md)　·　[声明式 HTTP 客户端](learn/declarative-client.md)
+
+**03　Spring Cloud Gateway 只开放一条只读目录路径**
+
+[API 网关](learn/api-gateway.md)
+
+**04　Spring Cloud Config 给同一个 JAR 选择不同环境值**
+
+[分布式配置中心](learn/config-server.md)
+
+**05　NGINX 同时提供静态首页和双副本反向代理**
+
+[Web 服务器](learn/web-server.md)　·　[反向代理](learn/reverse-proxy.md)　·　[负载均衡](learn/load-balancing.md)　·　[NGINX](learn/nginx.md)
+
+**06　Caddy 用互斥的处理分支划分静态文件和 API**
+
+[Caddy](learn/caddy.md)
+
+**07　LiteSpeed Web Server 给练习虚拟主机接入库存后端**
+
+[LiteSpeed Web Server](learn/litespeed.md)
 
 ## 第一次动手
 

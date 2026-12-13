@@ -1,6 +1,6 @@
 # 05　NGINX 同时提供静态首页和双副本反向代理
 
-[← 上一章](../04-config/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-caddy/README.md)
+[← 上一章](../04-config/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-caddy/README.md)
 
 **验收目标**　让同一地址既能读文件也能查询库存，通过响应头和访问日志找出实际处理请求的实例。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-c0101"></a><a id="learn-c0102"></a><a id="learn-c0103"></a><a id="learn-c0104"></a>
+
+**先读懂这一步**　[Web 服务器](../../learn/web-server.md)　·　[NGINX](../../learn/nginx.md)　·　[反向代理](../../learn/reverse-proxy.md)　·　[负载均衡](../../learn/load-balancing.md)
 
 <details>
 <summary>先修回顾与原始资料 · Web 服务器 / NGINX / 反向代理 / 负载均衡</summary>
@@ -39,7 +41,7 @@
 
 先按 [第 1 章](../01-stock/README.md) 在同一台主机启动 `node stock.mjs 8411 A` 和 `node stock.mjs 8412 B`。先直连两个 /stock/1，确认响应的 X-Replica 不同。其余 Spring 服务与 Python 目录服务均可停止。
 
-进入此章，使用已安装或独立解压的 NGINX。以下 Bash 命令使用当前目录作为单独的前缀，端口大于 1024，无需修改系统服务和主配置。Windows 下可从解压后的程序目录调用 nginx.exe，-p 传本章绝对目录并保留末尾斜线，先创建 logs 文件夹。
+进入此章，使用已安装或独立解压的 NGINX。以下 Bash 命令使用当前目录作为单独的前缀，端口大于 1024，无需修改系统服务和主配置。Windows 下可从解压后的程序目录调用 nginx.exe，-p 传本章绝对目录并保留末尾斜线，先创建 logs 和 temp 文件夹。可在本章的 PowerShell 终端执行 `New-Item -ItemType Directory -Path logs,temp -Force`。在 Windows 解压版下若 -t 先报语法正确，随后提示无法创建 temp/client_body_temp，就先补齐这个上级目录。
 
 ```bash
 mkdir -p logs
@@ -189,4 +191,4 @@ nginx -p "$PWD/" -c nginx.conf -s quit
 
 ---
 
-[← 上一章](../04-config/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-caddy/README.md)
+[← 上一章](../04-config/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-caddy/README.md)

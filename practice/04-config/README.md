@@ -1,6 +1,6 @@
 # 04　Spring Cloud Config 给同一个 JAR 选择不同环境值
 
-[← 上一章](../03-gateway/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-nginx/README.md)
+[← 上一章](../03-gateway/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-nginx/README.md)
 
 **验收目标**　在不重新打包业务代码的情况下，把 label 从本地值切换到集中配置和指定环境值。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-b0611"></a>
+
+**先读懂这一步**　[分布式配置中心](../../learn/config-server.md)
 
 <details>
 <summary>先修回顾与原始资料 · 分布式配置中心</summary>
@@ -116,4 +118,4 @@ java -jar target/catalog-1.0.jar --spring.profiles.active=blue
 
 ---
 
-[← 上一章](../03-gateway/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-nginx/README.md)
+[← 上一章](../03-gateway/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-nginx/README.md)

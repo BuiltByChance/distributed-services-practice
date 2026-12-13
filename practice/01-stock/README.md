@@ -1,6 +1,6 @@
 # 01　把目录和库存拆成两个进程，亲手触发一次熔断
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-client/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-client/README.md)
 
 **验收目标**　从一次调用失败区分超时、熔断和业务降级，明确真正的零库存与未知库存。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0601"></a><a id="learn-b0602"></a><a id="learn-b0603"></a>
+
+**先读懂这一步**　[微服务架构](../../learn/microservices.md)　·　[分布式系统](../../learn/distributed-systems.md)　·　[技术异构性](../../learn/polyglot.md)
 
 <details>
 <summary>先修回顾与原始资料 · 微服务架构 / 分布式系统 / 技术异构性</summary>
@@ -70,6 +72,8 @@ curl http://127.0.0.1:8410/catalog/2
 ## 看失败如何改变下一次请求
 
 <a id="learn-b0604"></a><a id="learn-b0605"></a>
+
+**先读懂这一步**　[熔断](../../learn/circuit-breaker.md)　·　[服务降级](../../learn/degradation.md)
 
 <details>
 <summary>先修回顾与原始资料 · 熔断 / 服务降级</summary>
@@ -290,4 +294,4 @@ print("closed -> open -> probe failed -> open -> recovered")
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-client/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-client/README.md)

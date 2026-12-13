@@ -1,6 +1,6 @@
 # 06　Caddy 用互斥的处理分支划分静态文件和 API
 
-[← 上一章](../05-nginx/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-litespeed/README.md)
+[← 上一章](../05-nginx/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-litespeed/README.md)
 
 **验收目标**　能把同一份路径契约改写成 Caddyfile，解释 handle_path 的前缀剥离和负载策略。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-c0105"></a>
+
+**先读懂这一步**　[Caddy](../../learn/caddy.md)
 
 <details>
 <summary>先修回顾与原始资料 · Caddy</summary>
@@ -101,4 +103,4 @@ adapt 可以查看 Caddyfile 转成的 JSON 结构，validate 还会加载和校
 
 ---
 
-[← 上一章](../05-nginx/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-litespeed/README.md)
+[← 上一章](../05-nginx/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-litespeed/README.md)
