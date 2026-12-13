@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/05-nginx/README.md)　·　[独立练习](../practice/05-nginx/README.md#try-c0103)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[进程、日志、端口、磁盘与容器](basics/ops.md)　·　[配置文件、缩进、环境变量与占位符](basics/config.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)　·　[打开终端、进入目录、读命令、停止服务](basics/terminal.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[进程、日志、端口、磁盘与容器](basics/ops.md)　·　[配置文件、缩进、环境变量与占位符](basics/config.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)　·　[打开终端、进入目录、读命令、停止服务](basics/terminal.md)
 
 **需要时回看**　[Web 服务器](web-server.md)　·　[API 网关](api-gateway.md)
 
@@ -56,7 +56,7 @@ location 指出匹配 /api/ 开头的地址。inventory 是配置文件里的一
 
 </details>
 
-[NGINX 如何向后端传递请求](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass)　·　[反向代理说明](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
+[NGINX 如何向后端传递请求](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass)　·　[反向代理说明](https://nginx.org/en/docs/beginners_guide.html#proxy)
 
 ---
 

@@ -1,8 +1,16 @@
 # 微服务、网关与反向代理 · 从头学
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
 
 一次查书要得到书名和库存。先把两个服务画在纸上，再追踪入口、转发、超时与降级分别发生在哪里。
+
+## 先完成一件小事　弄清一次查书要等谁
+
+[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md) → [进程、日志、端口、磁盘与容器](basics/ops.md) → [微服务架构](microservices.md) → [分布式系统](distributed-systems.md) → [服务降级](degradation.md)
+
+把书名和库存拆开。模拟库存超时，让用户分清“暂时未知”和“余量为零”。
+
+## 逐篇学习
 
 第一次读代码，先按 [基础课目录](basics/README.md) 选择要补的写法。每篇开头给出本篇会用到的基础。遇到长程序先跟一组明确输入，看执行到哪一行时结果发生变化。
 
@@ -28,4 +36,4 @@
 
 ---
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
